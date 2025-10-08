@@ -15,6 +15,7 @@ const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./models/user.js");
+const PORT = process.env.PORT || 8080;
 
 const listingRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");
@@ -69,6 +70,9 @@ store.on("error",() => {
 // app.get("/", (req, res) => {
 //   res.send("Hi, I am root");
 // });
+app.get("/", (req, res) => {
+  res.redirect("/listings"); // or res.render("home") if you have a home page
+});
 
 
 app.use(session(sessionOptions));
@@ -111,6 +115,6 @@ app.use((err,req,res,next) =>{
     // res.status(statusCode).send(message);
   });
 
-app.listen(8080, () => {
-  console.log("server is listening to port 8080");
+app.listen(PORT, () => {
+  console.log(`Server is listening on port ${PORT}`);
 });
