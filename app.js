@@ -71,9 +71,8 @@ const sessionOptions = {
 // app.get("/", (req, res) => {
 //   res.send("Hi, I am root");
 // });
-app.get("/", (req, res) => {
-  res.redirect("/listings"); // or res.render("home") if you have a home page
-});
+
+
 
 
 app.use(session(sessionOptions));
@@ -116,6 +115,6 @@ app.use((err,req,res,next) =>{
     // res.status(statusCode).send(message);
 });
 
-app.listen(PORT, () => {
-  console.log(`Server is listening on port ${PORT}`);
+app.listen(8080, () => {
+    console.log("Serving on port 8080");
 });
